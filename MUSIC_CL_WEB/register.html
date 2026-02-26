@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup - MusicVerse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="signup-container">
+        <h2>Join MusicVerse</h2>
+
+        <form id="registerForm">
+            <input type="text" id="bandname" placeholder="Band Name" required>
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="text" id="regno" placeholder="Register Number" required>
+            <button type="submit">Register</button>
+        </form>
+        <br>
+        <p><a href="index.html">Back to Home</a></p>
+    </div>
+
+<script>
+    document.getElementById("registerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let email = document.getElementById("email").value;
+
+    if (!email.endsWith("@vitstudent.ac.in")) {
+        alert("Please enter a valid VIT Student Email ID.");
+        return;
+    }
+
+
+    localStorage.setItem("Bandname", document.getElementById("bandname").value);
+    localStorage.setItem("username", document.getElementById("name").value);
+    localStorage.setItem("email", email);
+    localStorage.setItem("regno", document.getElementById("regno").value);
+
+    window.location.href = "slot.html";
+    });
+</script>
+
+</body>
+</html>

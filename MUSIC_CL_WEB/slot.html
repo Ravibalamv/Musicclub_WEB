@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Interview Slot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-container">
+
+    <h2>Select Your Interview Slot</h2>
+
+    <form id="slotForm">
+        <select id="slot" required>
+            <option value="">Choose Time Slot</option>
+            <option>10:00 AM - 10:30 AM</option>
+            <option>11:00 AM - 11:30 AM</option>
+            <option>2:00 PM - 2:30 PM</option>
+            <option>3:00 PM - 3:30 PM</option>
+        </select>
+
+        <button type="submit">Confirm Slot</button>
+    </form>
+
+    <div id="confirmation" style="display:none;">
+        <h3>Registration Confirmed 🎵</h3>
+        <p id="message"></p>
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("slotForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let slot = document.getElementById("slot").value;
+    let name = localStorage.getItem("username");
+
+    let interviewer = "";
+
+    if (slot.includes("10:00")) {
+        interviewer = "Surya";
+    }
+    else if (slot.includes("11:00")) {
+        interviewer = "Manasa";
+    }
+    else if (slot.includes("2:00")) {
+        interviewer = "Jane";
+    }
+    else if (slot.includes("3:00")) {
+        interviewer = "Ravi";
+    }
+
+    document.getElementById("slotForm").style.display = "none";
+
+    document.getElementById("confirmation").style.display = "block";
+
+    document.getElementById("message").innerText =
+    "Thank you " + name +
+    ". Your interview slot is " + slot +
+    ". Interviewer: " + interviewer + ".";
+
+});
+
+</script>
+
+
+</body>
+</html>

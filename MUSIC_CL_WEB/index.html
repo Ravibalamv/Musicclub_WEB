@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Music Club</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header class="header">
+    <div class="logo">Musicverse</div>
+
+    <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#" id="bandsBtn">Bands</a>
+        <a href="#events">Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a href="#" id="loginBtn">Login</a>
+    </nav>
+</header>
+
+<section class="main">
+    <div class="overlay"></div>
+    <div class="main-content">
+        <h1>Music Club</h1>
+        <p>Where Rhythm Meets VITC Soul</p>
+        <br>
+        <a href="register.html" class="vibe_btn">Join the Vibe</a>
+    </div>
+</section>
+
+<section class="about">
+    <h2>About Us</h2>
+    <p> Music Club VITCC, one of the oldest and most prestigious clubs at VIT Chennai, brings forward the culmination of some of the most talented musicians from around the country.The excellent musical taste, arduous effort, and dedication of all the members inspire the club to organise numerous events and produce beautiful melodies and rhythms. Make sure to catch us live at various events throughout the campus, whether it be the sargams of some Classical Raga or the headbangs of Hardcore Metal.
+    </p>
+</section>
+
+<section class="reps">
+    <h2>Club Representatives</h2>
+
+    <div class="rep-grid">
+
+        <div class="rep-card">
+            <div class="rep-card1">
+            <img src="Chairperson.png" alt="Rep1">
+            <div class="rep-info">
+                <h3>JANE</h3>
+                <P>CHAIRPERSON</P>
+            </div>
+            </div>
+        </div>
+
+        <div class="rep-card">
+            <div class="rep-card2">
+            <img src="vicechair.png" alt="Rep2">
+            <div class="rep-info">
+                <h3>SURYA</h3>
+                <p>VICE CHAIRPERSON</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="rep-card">
+            <div class="rep-card3">
+            <img src="gensec.png" alt="Rep3">
+            <div class="rep-info">
+                <h3>MANASA</h3>
+                <p>GENERAL SECRETARY</p>
+            </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="events">
+    <h2>Upcoming Events</h2>
+    <div class="event-grid">
+        <div class="event-card">
+            <h3>Sleigh Along</h3>
+            <p>Friday | 7 PM</p>
+        </div>
+        <div class="event-card">
+            <h3>Curtain Raiser</h3>
+            <p>Saturday | 6 PM</p>
+        </div>
+        <div class="event-card">
+            <h3>Talent Hunt</h3>
+            <p>Sunday | 8 PM</p>
+        </div>
+
+        <div class="event-card">
+            <h3>Acoustic Evening</h3>
+            <p>Live Unplugged</p>
+        </div>
+        <div class="event-card sndcolor">
+            <h3>Indie Jam</h3>
+            <p>Original Music Night</p>
+        </div>
+        <div class="event-card sndcolor">
+            <h3>Classical Fusion</h3>
+            <p>Instrumental Showcase</p>
+        </div>
+        <div class="event-card sndcolor">
+            <h3>EDM Bash</h3>
+            <p>Club Night Special</p>
+        </div>
+    </div>
+
+</section>
+
+<section class="stats">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>60</h3>
+            <p>Total Events</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>500</h3>
+            <p>Total Members</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>2700K</h3>
+            <p>Total Followers</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>54</h3>
+            <p>Total Prizes</p>
+        </div>
+    </div>
+</section>
+    
+<footer>
+    <p>Music is the strongest form of magic </p>
+    <div class="socials">
+        <h3>FOLLOW US </h3>
+        <a href="https://youtube.com" target="_blank"><img src="youtube.png" width="30"></a>
+        <a href="https://www.instagram.com/vitcmusicclub"><img src="instagram.png" width="30"></a>
+    </div>
+</footer>
+
+
+<script>
+const counters = document.querySelectorAll(".stat-card h3");
+
+counters.forEach(counter => {
+    let target = parseInt(counter.textContent);
+    let count = 0;
+
+    const update = () => {
+        if (count < target) {
+            count += Math.ceil(target / 50);
+            counter.textContent = count + "+";
+            setTimeout(update, 30);
+        } else {
+            counter.textContent = target + "+";
+        }
+    };
+    
+    update();
+});
+
+document.getElementById("loginBtn").addEventListener("click", function() {
+    window.location.href = "register.html";
+});
+
+document.getElementById("bandsBtn").addEventListener("click", function() {
+    window.location.href = "band.html";
+});
+</script>
+
+</body>
+</html>
